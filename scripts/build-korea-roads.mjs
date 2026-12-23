@@ -17,6 +17,7 @@ import { laneSurvey } from './lib/approach-links.mjs';
 import { extendApproaches } from './lib/clearance.mjs';
 import { fitYuseong } from './lib/surveyed-junctions.mjs';
 import { fitHwahongmun } from './lib/hwahongmun-roads.mjs';
+import { fitTaejoro } from './lib/taejo-roads.mjs';
 
 const arg = (k, d) => {
   const f = process.argv.find(a => a.startsWith(`--${k}=`));
@@ -75,6 +76,7 @@ if(!slots.size)throw Error('No regional roads in input');
 const approaches=extendApproaches(slots,bridges);
 const interchange=fitYuseong(slots,survey);
 fitHwahongmun(slots);
+fitTaejoro(slots);
 const rTiles=[...macros].sort().flatMap(s=>s.split('_').map(Number));
 const atlas=JSON.parse(fs.readFileSync(ATLAS_PATH,'utf8'));
 fs.mkdirSync(OUT_DIR,{recursive:true});

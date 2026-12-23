@@ -368,9 +368,13 @@ The [road name address map](https://business.juso.go.kr/jst/jstAddressCuration) 
 
 Motorway geometry, direction, nodes and road attributes come from [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The derived road database is under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The fit checks A2 lanes and estimates missing widths and counts. A ramp must agree with the direction of travel to connect to the outside lane. Changes to the carriageway also update the traffic path and collision surface.
 
+At the east end of Taejo-ro in Jeonju Hanok Village the address centre line is a single chord that lies 5 to 7 m south of the carriageway between the stored footprints. `fitTaejoro` in `scripts/lib/taejo-roads.mjs` replaces it with the line of OpenStreetMap way 28603023 (ODbL 1.0) and the road builder calls it after the regional junctions. The 6.5 m width from the two tagged lanes, the last stretch onto Girin-daero and a shift of about 2 m around one stored footprint that OpenStreetMap does not have are estimates. Check with `node tests/taejo-roads.mjs`.
+
 Use the [Geofabrik Korea extract](https://download.geofabrik.de/asia/south-korea.html) `south-korea-261217.osm.pbf` and Python osmium 4.4.0. Under `raw/juso/<region code>/` place the SHP and DBF for both address layers, keeping the five-digit directories. The first input is the original SKRR pack set. Keep the intermediate directory separate to avoid fitting the same approaches twice.
 
 원본 SKRR 도로 묶음에서 시작합니다. 위의 Geofabrik 파일과 Python osmium 4.4.0을 사용합니다. 두 주소 레이어의 SHP와 DBF는 `raw/juso/` 아래 다섯 자리 지역 코드 폴더에 함께 둡니다. 같은 도로에 보정을 두 번 적용하지 않도록 중간 결과를 별도 폴더에 보관합니다.
+
+전주 한옥마을 태조로 동쪽 끝은 주소 중심선이 한 줄 직선이라 저장된 건물 사이 차도보다 5 ~ 7 m 남쪽에 놓여 있었습니다. `scripts/lib/taejo-roads.mjs`의 `fitTaejoro`가 이 구간을 OpenStreetMap way 28603023 (ODbL 1.0) 선형으로 바꾸고, 도로 빌더가 지역 교차로 보정 뒤에 호출합니다. 차로 2개 태그로 잡은 폭 6.5 m, 기린대로에 닿는 마지막 구간, OpenStreetMap에 없는 건물 하나를 피해 약 2 m 비킨 부분은 추정입니다. `node tests/taejo-roads.mjs`로 확인합니다.
 
 ```sh
 mkdir -p raw/base raw/first
